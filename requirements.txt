@@ -1,0 +1,8 @@
+pandas
+numpy
+yfinance
+requests
+pytz
+websocket-client
+pyTelegramBotAPI
+python-telegram-bot==13.15
