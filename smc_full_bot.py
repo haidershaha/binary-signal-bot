@@ -7,21 +7,25 @@ from datetime import datetime, time as dt_time, timedelta
 import pytz
 import re
 import logging
+import os  # <-- for environment variables
 
 # ================= USER CONFIG =================
 CRYPTO_PAIRS = ['BTC-USD', 'ETH-USD']  # 24/7 markets
 FOREX_PAIRS = ['EURUSD=X', 'GBPUSD=X', 'USDJPY=X', 'GBPJPY=X', 'AUDUSD=X', 'AUDCAD=X']
 COMMODITIES = ['GC=F']  # Gold futures (has trading hours)
 
-import os
+# ================= TELEGRAM CONFIG =================
+# Original hardcoded lines (commented for reference)
+# TELEGRAM_TOKEN = '8431425005:AAE__LI4dZK693MQ7Z4gtqOWOSOEbFPWgqA'
+# CHAT_ID = '6308166614'
+# TELEGRAM_CHANNEL_ID = "-1002800174759"
 
+# Use environment variables instead
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
 TELEGRAM_CHANNEL_ID = os.environ.get("TELEGRAM_CHANNEL_ID")
 
-
-CONFIDENCE_THRESHOLD = 75 # set 80 or 90
-
+CONFIDENCE_THRESHOLD = 75  # set 80 or 90
 SCAN_INTERVAL_SECONDS = 60
 YF_PERIOD = '2d'   # increase to '5d' or '10d' if you want more 1m history (for EMA200)
 DEBUG = True       # set False to reduce console logs
@@ -201,7 +205,6 @@ def detect_liquidity_grab(df):
         return 'Liquidity Grab Low'
     return None
 
-# =============== PAIR DATA HANDLING ================
 def build_pair_dfs(df):
     dfs = {}
     for pair in df['Ticker'].unique():
@@ -263,7 +266,6 @@ def analyze_pair(pair, df):
         'extras': list(extras.values())
     }
 
-# =============== MAIN LOOP ================
 def main():
     pairs = CRYPTO_PAIRS + FOREX_PAIRS + COMMODITIES
     while True:
